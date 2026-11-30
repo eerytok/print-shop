@@ -1,11 +1,12 @@
 #include <iostream>
-#include "Product.h"
+#include "Order.h"
 using namespace std;
 
 int main() {
-    for (int t = 1; t <= 4; t++) {
-        Product* p = getProduct(t);
-        cout << p->name() << ": " << p->price() << " hrn, papir " << p->paper() << "\n";
-    }
+    Order o(1, "Ivanenko", getProduct(1), 500, 5, false);
+    cout << "Suma: " << o.total << "\n";
+    cout << "Odrazu na druk (ne mozhna): " << o.changeStatus(PRINTING) << "\n";
+    cout << "Na perevirku (mozhna): " << o.changeStatus(CHECKED) << "\n";
+    cout << "Etap: " << statusName(o.status) << "\n";
     return 0;
 }
