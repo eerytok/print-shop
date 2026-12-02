@@ -1,12 +1,18 @@
 #include <iostream>
-#include "Order.h"
+#include "Shop.h"
 using namespace std;
 
 int main() {
-    Order o(1, "Ivanenko", getProduct(1), 500, 5, false);
-    cout << "Suma: " << o.total << "\n";
-    cout << "Odrazu na druk (ne mozhna): " << o.changeStatus(PRINTING) << "\n";
-    cout << "Na perevirku (mozhna): " << o.changeStatus(CHECKED) << "\n";
-    cout << "Etap: " << statusName(o.status) << "\n";
+    initStock();
+    int id = createOrder("Ivanenko", 1, 500, 5, false, "card.pdf", "PDF", "CMYK", 300);
+    Order* o = findOrder(id);
+    checkLayout(*o);
+    agreeAndPay(*o, true);
+    startPrint();
+    production(*o);
+    while (o->status == POSTPRESS) production(*o);
+    packOrder(*o);
+    issueOrder(*o);
+    showStats();
     return 0;
 }
